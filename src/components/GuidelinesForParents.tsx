@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import headerImg from '../assets/images/header.png';
-import childQuiltImg from '../assets/images/Support_Child.png';
+import childQuiltImg from '../assets/images/GuidelinesImg.png';
 
 const GuidelinesForParents = () => {
   return (
@@ -11,7 +11,7 @@ const GuidelinesForParents = () => {
           <h1 className="page-header-title">Guidelines for Parents</h1>
         </div>
       </div>
-      <div className="container py-5">
+      <div className="container py-1">
         <div className="directions-content parents-guidelines-content">
           <p>
             Thank you for your interest in receiving a quilt from Love Quilts USA for your child. By

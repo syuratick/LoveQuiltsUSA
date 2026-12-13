@@ -1,33 +1,67 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getRecipients, type Recipient } from '../util/LoveQuiltAPI';
+import { getRecipients, getYears, type Recipient } from '../util/LoveQuiltAPI';
 import { formatDate } from '../util/Common';
-import { years } from '../util/Common';
+//import { years } from '../util/Common';
 
 
 const GallerySection = () => {
   const [activeYear, setActiveYear] = useState(2026);
-  const [recipients, setRecipients] = useState<Recipient[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  const fetchRecipients = async (year: number) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await getRecipients(year);
-      setRecipients(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
-      setRecipients([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [years, setYears] = useState<number[]>([]);
+  const [yearsError, setYearsError] = useState<string | null>(null);
+  const [requestResult, setRequestResult] = useState<{
+    year: number;
+    recipients: Recipient[];
+    error: string | null;
+  } | null>(null);
+  const loading = requestResult?.year !== activeYear;
+  const recipients = loading ? [] : requestResult.recipients;
+  const error = yearsError ?? (loading ? null : requestResult.error);
 
   useEffect(() => {
-    fetchRecipients(activeYear);
+    let cancelled = false;
+
+    getYears()
+      .then((data) => {
+        if (!cancelled) {
+          setYears(data);
+          setYearsError(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setYearsError(err instanceof Error ? err.message : 'Something went wrong');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getRecipients(activeYear)
+      .then((data) => {
+        if (!cancelled) {
+          setRequestResult({ year: activeYear, recipients: data, error: null });
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setRequestResult({
+            year: activeYear,
+            recipients: [],
+            error: err instanceof Error ? err.message : 'Something went wrong',
+          });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [activeYear]);
 
   const handleYearClick = (year: number) => {

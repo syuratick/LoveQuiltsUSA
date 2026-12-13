@@ -41,15 +41,15 @@ const Footer = () => {
                 <span className="text-gold">Love Quilts USA</span> is a
                 volunteer organization serving families nationwide.
               </p>
-              {/* <a
-                href="https://facebook.com"
+               <a
+                href=" https://www.facebook.com/groups/1645401619058182"
                 className="footer-fb-link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <span className="footer-fb-icon" aria-hidden="true">f</span>
                 LQUSA on Facebook
-              </a> */}
+              </a>  
             </div>
 
             {/* Links column 1 */}

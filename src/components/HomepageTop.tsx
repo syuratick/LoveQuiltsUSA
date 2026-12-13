@@ -3,7 +3,7 @@
 import accentTop from '../assets/images/hero-accent-top.svg';
 import accentBottom from '../assets/images/hero-accent-bottom.svg';
 import Logo from '../assets/images/lovequilt_logo.png';
-import { Link } from 'react-router-dom';
+//import { Link } from 'react-router-dom';
 
 const HomepageTop = () => {
   return (
@@ -35,14 +35,14 @@ const HomepageTop = () => {
               Warmth and Comfort for Brave Kids
             </h1>
 
-            <div className="hero-actions">
+            {/*<div className="hero-actions">
               <Link to="/request-quilt"  className="btn-hero-primary">
                 Request a Quilt &rarr;
               </Link>
               <Link to="/signup" className="btn-hero-secondary">
                 Become A Volunteer
               </Link>
-            </div>
+            </div>*/}
 
             <div className="d-flex align-items-start gap-3 mt-3">
               <span className="hero-star" aria-hidden="true">&#10022;</span>

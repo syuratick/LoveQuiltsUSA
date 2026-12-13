@@ -1,4 +1,4 @@
-import childQuilt from '../assets/images/child-quilt.svg';
+import childQuilt from '../assets/images/LoveQuiltsUSA.png';
 
 const cards = [
   {

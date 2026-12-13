@@ -482,7 +482,7 @@ body {
   }
 
   .mission-img {
-    width: 100%;
+    width: 80%;
     max-width: 460px;
     border-radius: 8px;
     border: 5px solid $brand-accent;
@@ -2222,6 +2222,23 @@ body {
     .directions-link {
       color: $brand-red;
     }
+
+    .stitcher-paypal-button {
+      display: inline-flex;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      background: $brand-gold;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+
+      &:hover {
+        color: #fff;
+        opacity: 0.85;
+      }
+    }
   }
 
   .directions-link {
@@ -2309,24 +2326,7 @@ body {
       object-position: center;
     }
 
-    .stitcher-paypal-button {
-      display: inline-flex;
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
-      background: $brand-gold;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: opacity 0.2s;
-
-      &:hover {
-        color: #fff;
-        opacity: 0.85;
-      }
-    }
-
-    @media (max-width: 768px) {
+        @media (max-width: 768px) {
       .stitcher-care {
         grid-template-columns: 1fr;
         gap: 1rem;
@@ -2431,6 +2431,95 @@ body {
         max-height: 420px;
       }
     }
+  }
+}
+
+// Keep every page using header.png compact while preserving the full image.
+.page-header-banner,
+.signup-page .signup-banner,
+.gallery-page .gallery-page-banner,
+.child-detail-page .child-detail-banner {
+  width: min(800px, calc(100% - 2rem));
+  height: auto;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.page-header-banner .page-header-img,
+.signup-page .signup-banner-img,
+.gallery-page .gallery-page-banner-img,
+.child-detail-page .child-detail-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  filter: none;
+}
+
+.page-header-banner .page-header-overlay,
+.signup-page .signup-banner-overlay,
+.gallery-page .gallery-page-banner-overlay,
+.child-detail-page .child-detail-banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 55%);
+  text-align: left;
+}
+
+.page-header-banner .page-header-title,
+.signup-page .signup-banner-title,
+.gallery-page .gallery-page-banner-title,
+.child-detail-page .child-detail-banner-title {
+  color: #ffeb3b;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.page-header-banner .page-header-text-wrap {
+  align-items: flex-start;
+}
+
+.page-header-banner .page-header-subtitle {
+  color: #fff;
+  text-align: left;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 576px) {
+  .page-header-banner,
+  .signup-page .signup-banner,
+  .gallery-page .gallery-page-banner,
+  .child-detail-page .child-detail-banner {
+    width: calc(100% - 1rem);
+    margin: 0 auto;
+  }
+
+  .page-header-banner .page-header-overlay,
+  .signup-page .signup-banner-overlay,
+  .gallery-page .gallery-page-banner-overlay,
+  .child-detail-page .child-detail-banner-overlay {
+    padding: 0.3rem 0.75rem;
+  }
+
+  .page-header-banner .page-header-title,
+  .signup-page .signup-banner-title,
+  .gallery-page .gallery-page-banner-title,
+  .child-detail-page .child-detail-banner-title {
+    font-size: 0.85rem;
+  }
+
+  .page-header-banner .page-header-subtitle {
+    font-size: 0.6rem;
+    line-height: 1.15;
   }
 }
 

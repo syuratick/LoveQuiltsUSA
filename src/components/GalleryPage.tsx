@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { getRecipients, type Recipient } from '../util/LoveQuiltAPI';
-import { formatDate, years } from '../util/Common';
+import { getRecipients, getYears, type Recipient } from '../util/LoveQuiltAPI';
+import { formatDate } from '../util/Common';
 import topBanner from '../assets/images/header.png';
 
 const GalleryPage = () => {
@@ -9,7 +9,7 @@ const GalleryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryYear = Number(searchParams.get('year'));
   const activeYear = Number.isInteger(queryYear) && queryYear > 0 ? queryYear : currentYear;
-
+  const [years, setYears] = useState<number[]>([]);
   const [requestResult, setRequestResult] = useState<{
     year: number;
     recipients: Recipient[];
@@ -41,7 +41,28 @@ const GalleryPage = () => {
     return () => {
       cancelled = true;
     };
+
   }, [activeYear]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getYears()
+      .then((data) => {
+        if (!cancelled) {
+          setYears(data);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          console.error(err);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleYearClick = (year: number) => {
     setSearchParams((currentParams) => {
@@ -53,7 +74,7 @@ const GalleryPage = () => {
   return (
     <main className="gallery-page">
       {/* Banner */}
-      <div className="gallery-page-banner">
+      <div className="gallery-page-banner ">
         <img
           className="gallery-page-banner-img"
           src={topBanner}
@@ -67,7 +88,7 @@ const GalleryPage = () => {
       </div>
 
       {/* Notice bar */}
-      <div className="gallery-page-notice">
+      <div className="gallery-page-notice py-2">
         <p className="gallery-page-notice-title">
           New Quilts Open On The First Of Each Month. Please Be Sure To Check Back Then.
         </p>
@@ -77,7 +98,7 @@ const GalleryPage = () => {
       </div>
 
       {/* Cards grid */}
-      <div className="container py-5">
+      <div className="container py-3">
         {loading && (
           <div className="text-center py-5">
             <p className="text-muted">Loading...</p>

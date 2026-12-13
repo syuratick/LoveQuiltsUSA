@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import headerImg from '../assets/images/header.png';
-import { getRecipientById, saveRecipient, type Recipient } from '../util/LoveQuiltAPI';
+import { getRecipientById, CreateRecipient, type Recipient } from '../util/LoveQuiltAPI';
 
 const EMPTY_FORM = {
-  id: '',
+  //id: '',
   year: String(new Date().getFullYear()),
-  month: '',
+ // month: '',
   name: '',
   age: '',
   theme: '',
@@ -15,7 +15,7 @@ const EMPTY_FORM = {
   dueDate: '',
   story: '',
   numberOfSignups: '',
-  profilePicture: '',
+  //profilePicture: '',
 };
 
 const ChildBioForm = () => {
@@ -26,7 +26,8 @@ const ChildBioForm = () => {
   const [form, setForm] = useState<typeof EMPTY_FORM>(EMPTY_FORM);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string>('');
-  const [loading, setLoading] = useState(false);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  const loading = Boolean(isEdit && id && loadedId !== id);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -34,13 +35,17 @@ const ChildBioForm = () => {
 
   useEffect(() => {
     if (!isEdit || !id) return;
-    setLoading(true);
+
+    let cancelled = false;
+
     getRecipientById(id)
       .then((data: Recipient) => {
+        if (cancelled) return;
+
         setForm({
-          id: data.id,
+          //id: data.id,
           year: data.year,
-          month: data.month,
+          //month: data.month,
           name: data.name,
           age: data.age,
           theme: data.theme,
@@ -49,12 +54,24 @@ const ChildBioForm = () => {
           dueDate: data.dueDate,
           story: data.story,
           numberOfSignups: data.numberOfSignups,
-          profilePicture: data.profilePicture || '',
+          //profilePicture: data.profilePicture || '',
         });
         if (data.profilePicture) setPhotoPreview(data.profilePicture);
       })
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false));
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Something went wrong');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadedId(id);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [id, isEdit]);
 
   const handleChange = (
@@ -75,7 +92,7 @@ const ChildBioForm = () => {
     setSaving(true);
     setError(null);
     try {
-      await saveRecipient({ ...form, ...(photoFile ? { photoFile } : {}) });
+      await CreateRecipient({ ...form, ...(photoFile ? { photoFile } : {}) });
       setSuccess(true);
       setTimeout(() => navigate('/'), 1500);
     } catch (err) {
