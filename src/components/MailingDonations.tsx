@@ -64,6 +64,11 @@ const MailingDonations = () => {
             <strong className="mailing-donations-highlight">LQUSA</strong> will receive the entire
             amount.
           </p>
+          <div className="stitcher-paypal-button">
+          <a href="https://www.paypal.com/us/digital-wallet/send-receive-money/send-money"  target="_blank" rel="noopener noreferrer" >
+                PayPal at LQ
+          </a>
+          </div>
 
           <p>
             Please be sure to include a note with the child's name the square was stitched for,

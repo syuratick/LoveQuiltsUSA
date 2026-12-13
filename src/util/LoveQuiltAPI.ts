@@ -78,6 +78,10 @@ export async function getRecipientById(id: string): Promise<Recipient> {
   return apiFetch<Recipient>('getRecipientById', { id });
 }
 
+export async function getYears(): Promise<number[]> {
+  return apiFetch<number[]>('getYears');
+}
+
 /**
  * Validate admin credentials
  */
@@ -153,8 +157,8 @@ export async function getGalleryImages(year: number): Promise<string[]> {
 /**
  * Save (add/edit) a recipient/child bio
  */
-export async function saveRecipient(data: Partial<Recipient> & { photoFile?: File }): Promise<Recipient> {
-  const url = new URL(`${BASE_URL}/saveRecipient`);
+export async function CreateRecipient(data: Partial<Recipient> & { photoFile?: File }): Promise<Recipient> {
+  const url = new URL(`${BASE_URL}/CreateRecipient`);
   url.searchParams.set('code', API_CODE);
 
   // Use FormData so photo file can be included

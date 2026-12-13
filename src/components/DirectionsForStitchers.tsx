@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import headerImg from '../assets/images/header.png';
-import childQuiltImg from '../assets/images/Support_Child.png';
+import childQuiltImg from '../assets/images/DirectionsImg.jpeg';
 
 const DirectionsForStitchers = () => {
   return (
@@ -11,7 +11,7 @@ const DirectionsForStitchers = () => {
           <h1 className="page-header-title">Directions for Stitchers</h1>
         </div>
       </div>
-      <div className="container py-5 stitcher-directions">
+      <div className="container py-1 stitcher-directions">
         <p className="directions-intro stitcher-directions-intro">
           Love Quilts USA appreciates and supports designers. We ask that our stitchers obey all
           copyright laws. These directions apply to ALL quilts and ALL squares. If you have any
@@ -95,10 +95,7 @@ const DirectionsForStitchers = () => {
                 for mailing. The Aida may feel dry after ironing, but the stitched area may still be
                 moist. A great way to air dry is to hang the square on a skirt hanger.
               </p>
-              <Link to="/mailing" className="stitcher-paypal-button">
-                PayPal at LQ
-              </Link>
-            </div>
+              </div>
             <img
               src={childQuiltImg}
               alt="A child showing a handmade quilt"
