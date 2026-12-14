@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getRecipients, getYears, type Recipient } from '../util/LoveQuiltAPI';
 import { formatDate } from '../util/Common';
+import angelWings from '../assets/images/angel-wings.svg';
 //import { years } from '../util/Common';
 
 
@@ -165,7 +166,12 @@ const GallerySection = () => {
                   </div>
 
                   <div className="child-card-body">
-                    <h4 className="child-card-name">{child.name}</h4>
+                    <h4 className="child-card-name recipient-name">
+                      {child.name}
+                      {child.deceased && (
+                        <img className="deceased-indicator" src={angelWings} alt="In loving memory" />
+                      )}
+                    </h4>
 
                    {/*  <p className="child-card-label">Age:</p>
                     <p className="child-card-value">{child.age}</p>

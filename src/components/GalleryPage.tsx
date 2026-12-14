@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { getRecipients, getYears, type Recipient } from '../util/LoveQuiltAPI';
 import { formatDate } from '../util/Common';
 import topBanner from '../assets/images/header.png';
+import angelWings from '../assets/images/angel-wings.svg';
 
 const GalleryPage = () => {
   const currentYear = new Date().getFullYear();
@@ -128,7 +129,12 @@ const GalleryPage = () => {
                   </div>
 
                   <div className="gallery-card-body">
-                    <h4 className="gallery-card-name">{child.name}</h4>
+                    <h4 className="gallery-card-name recipient-name">
+                      {child.name}
+                      {child.deceased && (
+                        <img className="deceased-indicator" src={angelWings} alt="In loving memory" />
+                      )}
+                    </h4>
 
                     <p className="gallery-card-label">Diagnosis:</p>
                     <p className="gallery-card-value">{child.diagnosis}</p>

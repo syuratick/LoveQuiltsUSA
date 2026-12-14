@@ -1346,6 +1346,19 @@ body {
   }
 }
 
+.recipient-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.deceased-indicator {
+  width: 1.8rem;
+  height: 1.25rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
 // ── Child Detail Page ──
 .child-detail-page {
   .child-detail-banner {
@@ -1465,6 +1478,8 @@ body {
     padding: 0.45rem 1.2rem;
     text-decoration: none;
     transition: opacity 0.2s;
+    cursor: pointer;
+    font-family: inherit;
 
     &:hover {
       opacity: 0.85;
@@ -1490,6 +1505,121 @@ body {
       opacity: 0.85;
       color: #fff;
     }
+  }
+
+  .child-detail-signups {
+    margin-top: 1.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .child-detail-squares {
+    margin-top: 1.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .child-detail-signups-heading {
+    font-family: $font-family-sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $brand-dark;
+    margin-bottom: 0.75rem;
+  }
+
+  .child-detail-signups-list {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .child-detail-signup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: $brand-bg-cream;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+
+  .child-detail-signup-description {
+    color: $brand-dark;
+    font-size: 0.85rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .child-detail-signup-stitcher {
+    color: $brand-text-light;
+    font-size: 0.7rem;
+    margin: 0;
+
+    span {
+      color: $brand-gold;
+    }
+  }
+
+  .child-detail-signup-status {
+    flex-shrink: 0;
+    border-radius: 50px;
+    background: $brand-teal;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .child-detail-squares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .child-detail-square {
+    overflow: hidden;
+    border-radius: 10px;
+    background: $brand-bg-cream;
+  }
+
+  .child-detail-square-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.5;
+    object-fit: cover;
+  }
+
+  .child-detail-square-details {
+    padding: 0.6rem 0.8rem;
+
+    p {
+      color: $brand-text-light;
+      font-size: 0.7rem;
+      margin: 0 0 0.25rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    span {
+      color: $brand-gold;
+    }
+  }
+
+  .child-detail-squares-empty {
+    color: $brand-text-light;
+    font-size: 0.85rem;
+    margin: 0;
   }
 
   .child-detail-images {

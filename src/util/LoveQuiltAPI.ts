@@ -18,6 +18,18 @@ export interface Recipient {
   story: string;
   numberOfSignups: string;
   profilePicture?: string;
+  deceased?: boolean;
+  signups?: RecipientSignup[];
+}
+
+export interface RecipientSignup {
+  stitcher: string;
+  state: string;
+  description: string;
+  source: string;
+  sourceLink: string;
+  imageLink: string;
+  submittedDate?: string;
 }
 
 export interface ContactFormData {
