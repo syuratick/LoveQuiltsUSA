@@ -279,7 +279,7 @@ const SignUpPage = () => {
             {/* Submit */}
             <div className="text-center mt-4">
               <button type="submit" className="btn-signup-submit">
-                Submit My Signup
+                Submit
               </button>
             </div>
           </form>
