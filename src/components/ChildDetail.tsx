@@ -145,7 +145,7 @@ const ChildDetail = () => {
         <div className="mt-4">
           <div className="child-detail-actions">
                 <a href="#signup" className="btn-detail-primary">
-                  Sign Up
+                  Signups
                 </a>
                  <a href="#squares" className="btn-detail-primary">
                   Squares Received 

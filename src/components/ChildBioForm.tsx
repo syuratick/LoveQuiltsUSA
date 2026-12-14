@@ -4,7 +4,7 @@ import headerImg from '../assets/images/header.png';
 import { getRecipientById, CreateRecipient, type Recipient } from '../util/LoveQuiltAPI';
 
 const EMPTY_FORM = {
-  //id: '',
+  id: '',
   year: String(new Date().getFullYear()),
  // month: '',
   name: '',
@@ -43,7 +43,7 @@ const ChildBioForm = () => {
         if (cancelled) return;
 
         setForm({
-          //id: data.id,
+          id: data.id,
           year: data.year,
           //month: data.month,
           name: data.name,
@@ -92,7 +92,7 @@ const ChildBioForm = () => {
     setSaving(true);
     setError(null);
     try {
-      await CreateRecipient({ ...form, ...(photoFile ? { photoFile } : {}) });
+      await CreateRecipient({ ...form, id: id ?? '0', ...(photoFile ? { photoFile } : {}) });
       setSuccess(true);
       setTimeout(() => navigate('/'), 1500);
     } catch (err) {

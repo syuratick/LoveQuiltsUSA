@@ -161,19 +161,21 @@ export async function CreateRecipient(data: Partial<Recipient> & { photoFile?: F
   const url = new URL(`${BASE_URL}/CreateRecipient`);
   url.searchParams.set('code', API_CODE);
 
-  // Use FormData so photo file can be included
-  const formData = new FormData();
-  Object.entries(data).forEach(([key, value]) => {
-    if (key === 'photoFile' && value instanceof File) {
-      formData.append('photo', value);
-    } else if (value !== undefined) {
-      formData.append(key, String(value));
-    }
-  });
-
   const res = await fetch(url.toString(), {
     method: 'POST',
-    body: formData,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      id: data.id ?? '0',
+      Year: data.year,
+      Name: data.name,
+      Age: data.age,
+      Diagnosis: data.diagnosis,
+      Theme: data.theme,
+      Color: data.color,
+      DueDate: data.dueDate,
+      Story: data.story,
+      NumberOfSignups: data.numberOfSignups,
+    }),
   });
 
   if (!res.ok) {
