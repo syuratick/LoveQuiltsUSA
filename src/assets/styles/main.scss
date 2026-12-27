@@ -1485,6 +1485,13 @@ body {
       opacity: 0.85;
       color: #000;
     }
+
+    &.active {
+      background: $brand-dark;
+      border-color: $brand-dark;
+      color: #fff;
+      box-shadow: 0 0 0 2px rgba($brand-dark, 0.2);
+    }
   }
 
   .btn-detail-secondary {
@@ -2564,14 +2571,14 @@ body {
   }
 }
 
-// Keep every page using header.png compact while preserving the full image.
+// Use the full page width with a compact banner height.
 .page-header-banner,
 .signup-page .signup-banner,
 .gallery-page .gallery-page-banner,
 .child-detail-page .child-detail-banner {
-  width: min(800px, calc(100% - 2rem));
-  height: auto;
-  margin: 0 auto;
+  width: 100%;
+  height: clamp(80px, 10vw, 130px);
+  margin: 0;
   border: 0;
   border-radius: 0;
 }
@@ -2582,9 +2589,9 @@ body {
 .child-detail-page .child-detail-banner-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   max-height: none;
-  object-fit: contain;
+  object-fit: fill;
   filter: none;
 }
 
@@ -2629,8 +2636,8 @@ body {
   .signup-page .signup-banner,
   .gallery-page .gallery-page-banner,
   .child-detail-page .child-detail-banner {
-    width: calc(100% - 1rem);
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
   }
 
   .page-header-banner .page-header-overlay,

@@ -12,8 +12,9 @@ const ChildDetail = () => {
   const [child, setChild] = useState<Recipient | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activePanel, setActivePanel] = useState<'signups' | 'squares' | null>(null);
+  const [activePanel, setActivePanel] = useState<'signups' | 'squares'>('signups');
   const detailPanelRef = useRef<HTMLElement | null>(null);
+  const previousPanelRef = useRef(activePanel);
 
   useEffect(() => {
     const fetchChild = async () => {
@@ -40,6 +41,11 @@ const ChildDetail = () => {
   }, [year, id]);
 
   useEffect(() => {
+    if (previousPanelRef.current === activePanel) {
+      return;
+    }
+
+    previousPanelRef.current = activePanel;
     const hasPanelContent = activePanel === 'signups'
       ? Boolean(child?.signups?.length)
       : activePanel === 'squares'
@@ -168,14 +174,16 @@ const ChildDetail = () => {
           <div className="child-detail-actions">
              <button
                type="button"
-               className="btn-detail-primary"
+               className={`btn-detail-primary ${activePanel === 'signups' ? 'active' : ''}`}
+               aria-pressed={activePanel === 'signups'}
                onClick={() => setActivePanel('signups')}
              >
                   Signups
              </button>
                 <button
                   type="button"
-                  className="btn-detail-primary"
+                  className={`btn-detail-primary ${activePanel === 'squares' ? 'active' : ''}`}
+                  aria-pressed={activePanel === 'squares'}
                   onClick={() => setActivePanel('squares')}
                 >
                   Squares Received 
@@ -187,7 +195,7 @@ const ChildDetail = () => {
              {activePanel === 'signups' &&  (
                <section className="child-detail-signups" id="signup" ref={detailPanelRef}>
                  <h3 className="child-detail-signups-heading">Pattern signup</h3>
-                 {squareSignups.length > 0 ? (
+                 {child.signups?.length ? (
                  <ul className="child-detail-signups-list">
                    {child.signups?.map((signup, index) => (
                      <li
